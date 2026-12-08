@@ -1,5 +1,5 @@
 /* ================================================================
-    CONTENT: edit bilingual text, project details, and contact links.
+    CONTENT: edit bilingual text, project details, and contact links...
     ================================================================ */
 /* TRANSLATIONS: visible website text in English and Spanish. */
 window.SITE={
