@@ -42,8 +42,8 @@ window.SITE={
    "es": "Trabajos seleccionados"
   },
   "work.note": {
-   "en": "Placeholder projects. Real work and images will replace them.",
-   "es": "Proyectos de ejemplo. Acá van a ir tus trabajos e imágenes reales."
+   "en": "Brand identity, editorial, packaging and digital work.",
+   "es": "Identidad de marca, editorial, packaging y trabajo digital."
   },
   "f.all": {
    "en": "All",
@@ -405,14 +405,5 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a|
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();document.body.classList.add('out');setTimeout(function(){location.href=a.href},220)});
 window.addEventListener('pageshow',function(){document.body.classList.remove('out')});
 
-var COL=['#6fc3e0','#e8c32f','#e2553f','#ee6f98','#ee7a2e','#7b7a2f'];
-function star(c){var a='';for(var k=0;k<8;k++){var r=k*Math.PI/4+.2;a+='<path d="M24 24 L'+(24+21*Math.cos(r)).toFixed(1)+' '+(24+21*Math.sin(r)).toFixed(1)+'" />'}
- return '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="'+c+'" stroke-width="4.5" stroke-linecap="round">'+a+'</svg>'}
-document.querySelectorAll('[data-stars]').forEach(function(h){var n=+h.dataset.stars,box=document.createElement('div');box.className='stars';box.setAttribute('aria-hidden','true');
- for(var i=0;i<n;i++){var d=document.createElement('span');d.innerHTML=star(COL[(i*5+n)%6]);var v=d.firstChild;v.style.left=((i*37+11)%92)+'%';v.style.top=((i*53+7)%88)+'%';v.style.transform='rotate('+((i*41)%60-30)+'deg) scale('+(.7+((i*13)%7)/10)+')';box.appendChild(v)}
- h.appendChild(box)});
-document.querySelectorAll('[data-cut]').forEach(function(el){var t=el.getAttribute('data-cut'),n=0,h='';
- t.split(' ').forEach(function(w){h+='<span class="w">';w.split('').forEach(function(ch){var r=((n*37)%9)-4,y=((n*17)%5)-2;h+='<i style="transform:rotate('+r+'deg) translateY('+y+'px)">'+ch+'</i>';n++});h+='</span> '});
- el.setAttribute('aria-label',t);el.innerHTML=h.replace(/<i/g,'<i aria-hidden="true"')});
 apply();
 })();
