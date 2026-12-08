@@ -1,4 +1,7 @@
-/* Editable content: edit texts (T), projects, and contact links here. */
+/* ================================================================
+    CONTENT: edit bilingual text, project details, and contact links.
+    ================================================================ */
+/* TRANSLATIONS: visible website text in English and Spanish. */
 window.SITE={
  "T": {
   "nav.work": {
@@ -338,44 +341,52 @@ window.SITE={
    "es": "Sumá el concepto en una oración."
   }
  },
+ /* PROJECT LIST: category, type, and year for each portfolio item. */
  "PROJECTS": [
   {
    "slug": "proyecto-01",
    "cat": "branding",
    "type": "concept",
-   "year": "2026"
+    "year": "2026",
+    "images": ["portada.jpg", "imagen-01.jpg", "imagen-02.jpg", "imagen-03.jpg", "imagen-04.jpg", "imagen-05.jpg", "imagen-06.jpg"]
   },
   {
    "slug": "proyecto-02",
    "cat": "editorial",
    "type": "academic",
-   "year": "2025"
+    "year": "2025",
+    "images": ["portada.jpg", "imagen-01.jpg", "imagen-02.jpg", "imagen-03.jpg", "imagen-04.jpg", "imagen-05.jpg", "imagen-06.jpg"]
   },
   {
    "slug": "proyecto-03",
    "cat": "packaging",
    "type": "concept",
-   "year": "2026"
+    "year": "2026",
+    "images": ["portada.jpg", "imagen-01.jpg", "imagen-02.jpg", "imagen-03.jpg", "imagen-04.jpg", "imagen-05.jpg", "imagen-06.jpg"]
   },
   {
    "slug": "proyecto-04",
    "cat": "web",
    "type": "client",
-   "year": "2026"
+    "year": "2026",
+    "images": ["portada.jpg", "imagen-01.jpg", "imagen-02.jpg", "imagen-03.jpg", "imagen-04.jpg", "imagen-05.jpg", "imagen-06.jpg"]
   },
   {
    "slug": "proyecto-05",
    "cat": "photography",
    "type": "academic",
-   "year": "2025"
+    "year": "2025",
+    "images": ["portada.jpg", "imagen-01.jpg", "imagen-02.jpg", "imagen-03.jpg", "imagen-04.jpg", "imagen-05.jpg", "imagen-06.jpg"]
   },
   {
    "slug": "proyecto-06",
    "cat": "identity",
    "type": "concept",
-   "year": "2026"
+    "year": "2026",
+    "images": ["portada.jpg", "imagen-01.jpg", "imagen-02.jpg", "imagen-03.jpg", "imagen-04.jpg", "imagen-05.jpg", "imagen-06.jpg"]
   }
  ],
+ /* CONTACT LINKS: replace these with your real contact profiles. */
  "CONTACT": {
   "email": "hola@tudominio.com",
   "linkedin": "https://www.linkedin.com/",
@@ -383,6 +394,9 @@ window.SITE={
  }
 };
 
+/* ================================================================
+    SITE BEHAVIOR: language, contact links, filters, and transitions.
+    ================================================================ */
 (function(){
 var S=window.SITE,lang='es';
 try{lang=localStorage.getItem('lang')||'es'}catch(e){}
@@ -401,7 +415,49 @@ document.querySelectorAll('[data-link]').forEach(function(a){a.href=S.CONTACT[a.
 document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
  var f=b.dataset.f;document.querySelectorAll('.cards.all .card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat===f)})})});
-document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||a.target||e.metaKey||e.ctrlKey||a.origin!==location.origin||a.pathname===location.pathname&&a.hash)return;
+ /* PROJECT IMAGES: image names are configured in each PROJECTS entry above. */
+ var pageName=location.pathname.split('/').pop()||'index.html';
+ var projectPage=pageName.match(/^indexp([1-6])\.html$/);
+ document.querySelectorAll('.cards .card').forEach(function(card){
+  var project=S.PROJECTS.find(function(item){return item.cat===card.dataset.cat});
+  var frame=card.querySelector('.ph');
+  if(project&&frame){
+   frame.dataset.image='images/proyectos/'+project.slug+'/'+project.images[0];
+   frame.dataset.alt=S.T[project.slug+'.title'][lang]+' - portada';
+  }
+ });
+ if(pageName==='index.html'){
+  document.querySelectorAll('.hero .p1,.about .portrait').forEach(function(frame){
+   frame.dataset.image='images/perfil.jpg';
+   frame.dataset.alt='Retrato de Juliana';
+  });
+ }
+ if(projectPage){
+  var project=S.PROJECTS[Number(projectPage[1])-1];
+  if(project){
+   document.querySelectorAll('.case .ph,.rows .ph').forEach(function(frame,index){
+    if(project.images[index]){
+     frame.dataset.image='images/proyectos/'+project.slug+'/'+project.images[index];
+     frame.dataset.alt=S.T[project.slug+'.title'][lang]+' - imagen '+(index+1);
+    }
+   });
+  }
+ }
+
+ /* Load a configured local image and retain the placeholder if it is missing. */
+ document.querySelectorAll('.ph[data-image]').forEach(function(frame){
+  var image=new Image();
+  image.src=frame.dataset.image;
+  image.alt=frame.dataset.alt||'';
+  image.onload=function(){
+   var label=frame.querySelector('[data-i="photo"], [data-i="image"]');
+   if(label)label.remove();
+   frame.appendChild(image);
+  };
+    image.onerror=function(){};
+ });
+
+ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||a.target||e.metaKey||e.ctrlKey||a.origin!==location.origin||a.pathname===location.pathname&&a.hash)return;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();document.body.classList.add('out');setTimeout(function(){location.href=a.href},220)});
 window.addEventListener('pageshow',function(){document.body.classList.remove('out')});
 
