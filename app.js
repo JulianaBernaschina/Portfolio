@@ -384,8 +384,8 @@ window.SITE={
 };
 
 (function(){
-var S=window.SITE,lang='en';
-try{lang=localStorage.getItem('lang')||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en')}catch(e){}
+var S=window.SITE,lang='es';
+try{lang=localStorage.getItem('lang')||'es'}catch(e){}
 try{var q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')lang=q}catch(e){}
 function apply(){
  document.documentElement.lang=lang;
