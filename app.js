@@ -388,9 +388,9 @@ window.SITE={
  ],
  /* CONTACT LINKS: replace these with your real contact profiles. */
  "CONTACT": {
-  "email": "hola@tudominio.com",
-  "linkedin": "https://www.linkedin.com/",
-  "instagram": "https://www.instagram.com/"
+  "email": "juliana.bernaschina@hotmail.com",
+  "linkedin": "https://www.linkedin.com/in/juliana-bernaschina-design/",
+  "instagram": "https://www.instagram.com/juliber.dg/"
  }
 };
 
