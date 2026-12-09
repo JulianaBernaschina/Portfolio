@@ -399,6 +399,9 @@ window.SITE={
     ================================================================ */
 (function(){
 var S=window.SITE,lang='es';
+var pageName=location.pathname.split('/').pop()||'index.html';
+var legacySections={'indexwork.html':'work','indexproceso.html':'process','indexcontact.html':'contact'};
+if(legacySections[pageName]){location.replace('index.html#'+legacySections[pageName]);return}
 try{lang=localStorage.getItem('lang')||'es'}catch(e){}
 try{var q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')lang=q}catch(e){}
 function apply(){
@@ -410,13 +413,17 @@ function apply(){
  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
 }
 document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}apply()})});
+var navSections={'nav.work':'work','nav.about':'about','nav.process':'process','nav.contact':'contact'};
+document.querySelectorAll('nav a[data-i]').forEach(function(a){
+ var section=navSections[a.dataset.i];
+ if(section)a.href=pageName==='index.html'?'#'+section:'index.html#'+section;
+});
 document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+S.CONTACT.email;a.textContent=S.CONTACT.email});
 document.querySelectorAll('[data-link]').forEach(function(a){a.href=S.CONTACT[a.dataset.link]});
 document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
  var f=b.dataset.f;document.querySelectorAll('.cards.all .card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat===f)})})});
  /* PROJECT IMAGES: image names are configured in each PROJECTS entry above. */
- var pageName=location.pathname.split('/').pop()||'index.html';
  var projectPage=pageName.match(/^indexp([1-6])\.html$/);
  document.querySelectorAll('.cards .card').forEach(function(card){
   var project=S.PROJECTS.find(function(item){return item.cat===card.dataset.cat});
